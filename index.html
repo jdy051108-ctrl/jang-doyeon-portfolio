@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>장도연 — Interior Architecture Portfolio</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+  />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500&family=Raleway:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400&display=swap"
+  />
+  <style>
+    :root {
+      /* Warm Taupe Mat & Archival Ivory Board Palette (inspired by interior design presentation sheets) */
+      --mat-bg: #c6bbb0;
+      --mat-bg-soft: #d2c8be;
+      --sheet-bg: #f7f5f0;
+      --sheet-inner: #fcfbf8;
+      --sheet-tint: #efebe4;
+
+      --ink-primary: #2d2823;
+      --ink-secondary: #686057;
+      --ink-muted: #938a80;
+
+      --accent-walnut: #7c5c43;
+      --accent-cognac: #9f7553;
+      --accent-brass: #b5976d;
+      --accent-sand: #dfd6c8;
+
+      --rule: #ddd6cc;
+      --rule-strong: #c8bfb2;
+
+      --nav-height: 70px;
+      --container-max: 1180px;
+
+      --font-display: 'Raleway', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+      --font-kr: 'Raleway', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+      --font-label: 'Raleway', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+      --font-body: 'Raleway', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--nav-height);
+      font-size: 16px;
+      background-color: var(--mat-bg);
+      color: var(--ink-primary);
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--mat-bg);
+      /* Subtle warm linen/plaster mat texture like the presentation backdrop */
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.16) 0.6px, transparent 0.6px),
+        radial-gradient(rgba(62, 53, 44, 0.08) 0.6px, transparent 0.6px);
+      background-size: 4px 4px, 6px 6px;
+      background-position: 0 0, 2px 2px;
+      color: var(--ink-primary);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    ::selection {
+      background-color: var(--accent-sand);
+      color: var(--ink-primary);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ── Fixed Top Navigation ── */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--nav-height);
+      z-index: 200;
+      background-color: rgba(45, 40, 35, 0.24);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(247, 245, 240, 0.2);
+      color: #f7f5f0;
+      transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+    }
+
+    .site-header.scrolled {
+      background-color: rgba(247, 245, 240, 0.95);
+      border-bottom: 1px solid var(--rule-strong);
+      color: var(--ink-primary);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .brand-name {
+      font-family: var(--font-kr);
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+    }
+
+    .brand-sub {
+      font-family: var(--font-label);
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      opacity: 0.72;
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-link {
+      position: relative;
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      padding: 6px 0;
+      opacity: 0.85;
+      transition: opacity 0.25s ease, color 0.25s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background-color: currentColor;
+      transition: width 0.28s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      opacity: 1;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .site-header.scrolled .nav-link.active {
+      color: var(--accent-walnut);
+    }
+
+    /* ── 1. Hero Section ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      background-color: #4a4a40;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: calc(var(--nav-height) + 34px) 32px 34px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.56;
+      z-index: 0;
+    }
+
+    /* Soft dark translucent overlay over hero background */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(
+          to bottom,
+          rgba(38, 37, 32, 0.28) 0%,
+          rgba(36, 35, 30, 0.22) 50%,
+          rgba(34, 32, 28, 0.42) 100%
+        );
+    }
+
+    /* Presentation sheet framing inside Hero */
+    .hero-sheet-frame {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      border: 1px solid rgba(247, 245, 240, 0.36);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px 36px 24px;
+    }
+
+    .hero-sheet-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(247, 245, 240, 0.24);
+      font-family: var(--font-label);
+      font-size: 0.62rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(247, 245, 240, 0.84);
+    }
+
+    .hero-center {
+      text-align: center;
+      padding: 48px 16px;
+      color: #f7f5f0;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.66rem;
+      font-weight: 400;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: #e6dfd3;
+      margin-bottom: 22px;
+    }
+
+    .hero-name {
+      font-family: var(--font-kr);
+      font-size: clamp(3rem, 7.6vw, 5.8rem);
+      font-weight: 300;
+      line-height: 1.12;
+      letter-spacing: 0.14em;
+      padding-left: 0.14em;
+      color: #f7f5f0;
+      margin-bottom: 24px;
+    }
+
+    .hero-divider {
+      width: 44px;
+      height: 1px;
+      background-color: rgba(230, 223, 211, 0.72);
+      margin: 0 auto 22px;
+    }
+
+    .hero-slogan {
+      font-family: var(--font-display);
+      font-style: normal;
+      font-size: clamp(1.25rem, 2.5vw, 1.95rem);
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      color: #efeae0;
+    }
+
+    .hero-sheet-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 1px solid rgba(247, 245, 240, 0.24);
+      font-family: var(--font-label);
+      font-size: 0.62rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(247, 245, 240, 0.8);
+    }
+
+    .hero-script-date {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(247, 245, 240, 0.86);
+    }
+
+    .hero-scroll {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #f7f5f0;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .hero-scroll:hover {
+      opacity: 0.8;
+      transform: translateY(2px);
+    }
+
+    /* ── Presentation Board Sheet Wrapper (for Sections 2, 3, 4) ── */
+    .board-section {
+      padding: 64px 0;
+    }
+
+    .board-section.about-section {
+      padding-top: 88px;
+    }
+
+    .board-section.contact-section {
+      padding-bottom: 88px;
+    }
+
+    .sheet {
+      background-color: var(--sheet-bg);
+      border: 1px solid #ece7de;
+      box-shadow: 0 18px 42px rgba(56, 47, 39, 0.14);
+      padding: 26px 46px 24px;
+    }
+
+    .sheet-topbar {
+      text-align: center;
+      font-family: var(--font-label);
+      font-size: 0.58rem;
+      font-weight: 500;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      padding-bottom: 18px;
+    }
+
+    .sheet-title-bar {
+      text-align: center;
+      padding: 8px 0 26px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 44px;
+    }
+
+    .sheet-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.6vw, 2.75rem);
+      font-weight: 300;
+      letter-spacing: 0.22em;
+      padding-left: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+      line-height: 1.15;
+    }
+
+    .sheet-subtitle {
+      margin-top: 10px;
+      font-family: var(--font-label);
+      font-size: 0.66rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .sheet-footer {
+      margin-top: 44px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .sheet-footer-left {
+      font-family: var(--font-label);
+      font-size: 0.58rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .sheet-footer-right {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      color: var(--ink-secondary);
+    }
+
+    /* ── 2. About Section (Philosophy & Tools Material Sheet) ── */
+    .about-board {
+      padding: 34px 54px 28px;
+    }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 0;
+      border: 1px solid var(--rule);
+      background-color: var(--sheet-inner);
+    }
+
+    .about-col {
+      padding: 46px 44px;
+    }
+
+    .about-col:first-child {
+      border-right: 1px solid var(--rule);
+    }
+
+    .col-heading {
+      font-family: var(--font-label);
+      font-size: 0.64rem;
+      font-weight: 500;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .philosophy-list {
+      list-style: none;
+    }
+
+    .philosophy-item {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--rule);
+      align-items: baseline;
+    }
+
+    .philosophy-item:first-child {
+      padding-top: 4px;
+    }
+
+    .philosophy-item:last-child {
+      border-bottom: none;
+      padding-bottom: 4px;
+    }
+
+    .philosophy-num {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      color: var(--accent-walnut);
+    }
+
+    .philosophy-text {
+      font-family: var(--font-kr);
+      font-size: 0.98rem;
+      font-weight: 400;
+      line-height: 1.85;
+      color: var(--ink-primary);
+      word-break: keep-all;
+    }
+
+    /* Tools table styled like Shopping List / Finish Spec in reference */
+    .tools-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .tools-table th {
+      font-family: var(--font-label);
+      font-size: 0.56rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      text-align: left;
+      padding: 0 0 12px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .tools-table td {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+    }
+
+    .tools-table tr:last-child td {
+      border-bottom: none;
+      padding-bottom: 4px;
+    }
+
+    .tool-index {
+      width: 34px;
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .tool-name {
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      color: var(--ink-primary);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .tool-desc {
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .tool-tag {
+      font-family: var(--font-label);
+      font-size: 0.58rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-walnut);
+      text-align: right;
+      white-space: nowrap;
+      padding-left: 12px;
+    }
+
+    /* Material Swatch Bar (inspired by MATERIALS / COLOURS in reference image) */
+    .swatch-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--rule);
+      border-top: none;
+      background-color: var(--sheet-bg);
+    }
+
+    .swatch-cell {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      border-right: 1px solid var(--rule);
+    }
+
+    .swatch-cell:last-child {
+      border-right: none;
+    }
+
+    .swatch-chip {
+      width: 28px;
+      height: 28px;
+      border: 1px solid rgba(45, 40, 35, 0.12);
+      flex-shrink: 0;
+    }
+
+    .swatch-name {
+      font-family: var(--font-label);
+      font-size: 0.58rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+      display: block;
+    }
+
+    .swatch-note {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    /* ── 3. Works Section (3-Column Exhibition Sheets) ── */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .work-card {
+      background-color: var(--sheet-inner);
+      border: 1px solid var(--rule);
+      padding: 18px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .work-card:hover,
+    .work-card:focus-visible {
+      transform: translateY(-4px);
+      border-color: var(--accent-walnut);
+      box-shadow: 0 16px 34px rgba(56, 47, 39, 0.14);
+      outline: none;
+    }
+
+    .work-sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: 0.56rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .work-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background-color: var(--sheet-tint);
+      overflow: hidden;
+      margin-bottom: 18px;
+      border: 1px solid var(--rule);
+    }
+
+    .work-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .work-thumb img.contain {
+      object-fit: contain;
+      background-color: #fdfbf7;
+      padding: 6px;
+    }
+
+    .work-card:hover .work-thumb img {
+      transform: scale(1.05);
+    }
+
+    .work-thumb-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 20px;
+      text-align: center;
+      background-color: var(--sheet-tint);
+    }
+
+    .work-thumb.is-missing img {
+      display: none;
+    }
+
+    .work-thumb.is-missing .work-thumb-fallback {
+      display: flex;
+    }
+
+    .fallback-code {
+      font-family: var(--font-label);
+      font-size: 0.64rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-walnut);
+    }
+
+    .fallback-note {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    .work-title {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+      margin-bottom: 8px;
+    }
+
+    .work-desc {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+      word-break: keep-all;
+      margin-bottom: 18px;
+    }
+
+    .work-meta-foot {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: 0.56rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .work-card:hover .work-meta-foot {
+      color: var(--accent-walnut);
+    }
+
+    /* ── 4. Contact Section ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      border: 1px solid var(--rule);
+      background-color: var(--sheet-inner);
+    }
+
+    .contact-left {
+      padding: 44px;
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .contact-statement {
+      font-family: var(--font-kr);
+      font-size: clamp(1.28rem, 2.1vw, 1.68rem);
+      font-weight: 400;
+      line-height: 1.65;
+      color: var(--ink-primary);
+      word-break: keep-all;
+      margin-bottom: 14px;
+    }
+
+    .contact-note {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+
+    .contact-right {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .contact-row {
+      flex: 1;
+      padding: 32px 44px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .contact-row:last-child {
+      border-bottom: none;
+    }
+
+    .contact-channel {
+      font-family: var(--font-label);
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .contact-value {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      color: var(--ink-primary);
+      transition: color 0.25s ease;
+    }
+
+    .contact-link:hover {
+      color: var(--accent-walnut);
+    }
+
+    .copy-btn {
+      font-family: var(--font-label);
+      font-size: 0.58rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border: 1px solid var(--rule-strong);
+      color: var(--ink-secondary);
+      background-color: var(--sheet-bg);
+      transition: all 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background-color: var(--ink-primary);
+      border-color: var(--ink-primary);
+      color: var(--sheet-bg);
+    }
+
+    /* ── Page Colophon Footer ── */
+    .site-footer {
+      padding: 12px 0 42px;
+      text-align: center;
+      font-family: var(--font-label);
+      font-size: 0.6rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(45, 40, 35, 0.7);
+    }
+
+    /* ── Lightbox Modal ── */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background-color: rgba(45, 40, 35, 0.76);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox-dialog {
+      width: 100%;
+      max-width: 920px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background-color: var(--sheet-bg);
+      border: 1px solid var(--rule-strong);
+      padding: 24px 30px 26px;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(25, 21, 17, 0.35);
+    }
+
+    .lightbox-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 18px;
+      flex-shrink: 0;
+    }
+
+    .lightbox-head-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .slide-counter {
+      font-family: var(--font-label);
+      font-size: 0.64rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      color: var(--ink-secondary);
+      padding: 7px 12px;
+      border: 1px solid var(--rule-strong);
+      background-color: var(--sheet-inner);
+    }
+
+    .lightbox-close {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--rule-strong);
+      color: var(--ink-primary);
+      font-size: 1.2rem;
+      display: grid;
+      place-items: center;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .lightbox-close:hover {
+      background-color: var(--ink-primary);
+      color: var(--sheet-bg);
+    }
+
+    .lightbox-meta {
+      font-family: var(--font-label);
+      font-size: 0.6rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .lightbox-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+    }
+
+    .lightbox-role {
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--accent-walnut);
+    }
+
+    .lightbox-body {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 4px;
+      scroll-behavior: smooth;
+    }
+
+    .lightbox-hero-img {
+      width: 100%;
+      max-height: 54vh;
+      object-fit: contain;
+      background-color: #fdfbf7;
+      border: 1px solid var(--rule);
+      margin-bottom: 20px;
+    }
+
+    .lightbox-detail-box {
+      background-color: var(--sheet-inner);
+      border: 1px solid var(--rule);
+      padding: 20px 24px;
+      margin-bottom: 24px;
+    }
+
+    .lightbox-detail-label {
+      font-family: var(--font-label);
+      font-size: 0.58rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .lightbox-desc {
+      font-size: 0.94rem;
+      color: var(--ink-primary);
+      line-height: 1.85;
+      word-break: keep-all;
+    }
+
+    .slides-divider {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      padding: 10px 0 14px;
+      border-top: 1px solid var(--rule-strong);
+    }
+
+    .slides-divider[hidden],
+    .slide-counter[hidden],
+    .slide-gallery[hidden] {
+      display: none;
+    }
+
+    /* Scrollable PDF-as-Images Gallery inside modal body */
+    .slide-gallery {
+      background-color: #dfd8ce;
+      border: 1px solid var(--rule);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .slide-card {
+      background-color: #fdfbf7;
+      border: 1px solid var(--rule-strong);
+      box-shadow: 0 6px 18px rgba(45, 40, 35, 0.08);
+      position: relative;
+    }
+
+    .slide-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .slide-page-badge {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+      border-top: 1px solid var(--rule);
+      background-color: var(--sheet-inner);
+      font-family: var(--font-label);
+      font-size: 0.56rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 980px) {
+      .about-layout,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-col:first-child,
+      .contact-left {
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .swatch-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .swatch-cell:nth-child(2) {
+        border-right: none;
+      }
+
+      .swatch-cell:nth-child(1),
+      .swatch-cell:nth-child(2) {
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .works-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      :root {
+        --nav-height: 64px;
+      }
+
+      .container {
+        padding: 0 18px;
+      }
+
+      .brand-sub {
+        display: none;
+      }
+
+      .nav-list {
+        gap: 18px;
+      }
+
+      .nav-link {
+        font-size: 0.64rem;
+        letter-spacing: 0.16em;
+      }
+
+      .hero {
+        padding: calc(var(--nav-height) + 18px) 16px 20px;
+      }
+
+      .hero-sheet-frame {
+        padding: 18px 20px;
+      }
+
+      .hero-sheet-top,
+      .hero-sheet-bottom {
+        font-size: 0.56rem;
+        letter-spacing: 0.16em;
+      }
+
+      .board-section {
+        padding: 40px 0;
+      }
+
+      .board-section.about-section {
+        padding-top: 56px;
+      }
+
+      .sheet,
+      .about-board {
+        padding: 20px 20px 18px;
+      }
+
+      .sheet-title-bar {
+        margin-bottom: 28px;
+        padding-bottom: 20px;
+      }
+
+      .about-col,
+      .contact-left,
+      .contact-row {
+        padding: 26px 20px;
+      }
+
+      .swatch-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .swatch-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .swatch-cell:last-child {
+        border-bottom: none;
+      }
+
+      .works-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .lightbox {
+        padding: 14px;
+      }
+
+      .lightbox-dialog {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Fixed Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="맨 위로 이동">
+        <span class="brand-name">장도연</span>
+        <span class="brand-sub">Atelier</span>
+      </a>
+
+      <nav aria-label="주 메뉴">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link">ABOUT</a></li>
+          <li><a href="#works" class="nav-link">WORKS</a></li>
+          <li><a href="#contact" class="nav-link">CONTACT</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero Section -->
+    <section class="hero" id="hero">
+      <img
+        src="images/hero-bg.jpg"
+        alt="장도연 실내건축 포트폴리오 배경 도면"
+        class="hero-bg"
+      />
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <div class="hero-sheet-frame">
+        <div class="hero-sheet-top">
+          <span>JANG DO YEON</span>
+          <span>INTERIOR ARCHITECTURE</span>
+        </div>
+
+        <div class="hero-center">
+          <span class="hero-eyebrow">Design Portfolio · Material &amp; Space</span>
+          <h1 class="hero-name">장도연</h1>
+          <div class="hero-divider" aria-hidden="true"></div>
+          <p class="hero-slogan">Finding meaning in every detail.</p>
+        </div>
+
+        <div class="hero-sheet-bottom">
+          <span class="hero-script-date">Seoul, 2026</span>
+          <a href="#about" class="hero-scroll" aria-label="소개 섹션으로 스크롤">
+            <span>SCROLL</span>
+            <span>↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About Section -->
+    <section class="board-section about-section" id="about">
+      <div class="container">
+        <div class="sheet about-board">
+          <p class="sheet-topbar">JANG DO YEON · STUDIO BOARD</p>
+
+          <header class="sheet-title-bar">
+            <h2 class="sheet-title">ABOUT</h2>
+            <p class="sheet-subtitle">Design Philosophy &amp; Technical Specification</p>
+          </header>
+
+          <div class="about-layout">
+            <div class="about-col">
+              <h3 class="col-heading">01 · Design Philosophy</h3>
+              <ol class="philosophy-list">
+                <li class="philosophy-item">
+                  <span class="philosophy-num">01</span>
+                  <p class="philosophy-text">
+                    빛과 동선이 머무는 자리에 사용자의 일상을 섬세하게 담아냅니다.
+                  </p>
+                </li>
+                <li class="philosophy-item">
+                  <span class="philosophy-num">02</span>
+                  <p class="philosophy-text">
+                    재료 본연의 물성과 비례의 균형을 통해 오래도록 편안한 공간을 고민합니다.
+                  </p>
+                </li>
+                <li class="philosophy-item">
+                  <span class="philosophy-num">03</span>
+                  <p class="philosophy-text">
+                    작은 디테일 하나가 공간의 전체 인상을 완성한다는 믿음으로 설계합니다.
+                  </p>
+                </li>
+              </ol>
+            </div>
+
+            <div class="about-col">
+              <h3 class="col-heading">02 · Design Tools</h3>
+              <table class="tools-table" aria-label="사용 툴 목록">
+                <thead>
+                  <tr>
+                    <th>No.</th>
+                    <th>Software &amp; Role</th>
+                    <th style="text-align: right;">Scope</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="tool-index">1.</td>
+                    <td>
+                      <span class="tool-name">AutoCAD</span>
+                      <span class="tool-desc">평면·입면·단면 및 실시 상세 도면 작성</span>
+                    </td>
+                    <td class="tool-tag">2D Drafting</td>
+                  </tr>
+                  <tr>
+                    <td class="tool-index">2.</td>
+                    <td>
+                      <span class="tool-name">SketchUp</span>
+                      <span class="tool-desc">3D 공간 매스 스터디 및 실내 모델링</span>
+                    </td>
+                    <td class="tool-tag">3D Modeling</td>
+                  </tr>
+                  <tr>
+                    <td class="tool-index">3.</td>
+                    <td>
+                      <span class="tool-name">Photoshop</span>
+                      <span class="tool-desc">프레젠테이션 보드 및 공간 이미지 보정</span>
+                    </td>
+                    <td class="tool-tag">Board Layout</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Signature palette swatch strip -->
+          <div class="swatch-strip" aria-label="공간 디자인 톤 팔레트">
+            <div class="swatch-cell">
+              <span class="swatch-chip" style="background-color: #f7f5f0;"></span>
+              <div>
+                <span class="swatch-name">Antique Linen</span>
+                <span class="swatch-note">Wall &amp; Sheet Base</span>
+              </div>
+            </div>
+            <div class="swatch-cell">
+              <span class="swatch-chip" style="background-color: #d4c9bc;"></span>
+              <div>
+                <span class="swatch-name">Travertine</span>
+                <span class="swatch-note">Natural Stone Tone</span>
+              </div>
+            </div>
+            <div class="swatch-cell">
+              <span class="swatch-chip" style="background-color: #9f7553;"></span>
+              <div>
+                <span class="swatch-name">Cognac Oak</span>
+                <span class="swatch-note">Warm Wood Accent</span>
+              </div>
+            </div>
+            <div class="swatch-cell">
+              <span class="swatch-chip" style="background-color: #5c4c3f;"></span>
+              <div>
+                <span class="swatch-name">Yarra Walnut</span>
+                <span class="swatch-note">Joinery Detail</span>
+              </div>
+            </div>
+          </div>
+
+          <footer class="sheet-footer">
+            <span class="sheet-footer-left">Interior Architecture</span>
+            <span class="sheet-footer-right">Material &amp; Space Study</span>
+          </footer>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Works Section -->
+    <section class="board-section" id="works">
+      <div class="container">
+        <div class="sheet">
+          <p class="sheet-topbar">JANG DO YEON · SELECTED PLATES</p>
+
+          <header class="sheet-title-bar">
+            <h2 class="sheet-title">WORKS</h2>
+            <p class="sheet-subtitle">Curated Space &amp; Interior Boards</p>
+          </header>
+
+          <div class="works-grid">
+            <article
+              class="work-card"
+              data-plate="BOARD 01 · P실무 프로젝트"
+              data-title="두번째 삶,"
+              data-role="2026.12.18 · 주거 환경 개선 설계 / 현장 조사·공간 계획·발표 자료 제작"
+              data-img="images/work1-cover.png"
+              data-desc="2026 P실무 프로젝트로 진행한 2조 윤승진 어르신의 주거 환경 개선 디자인입니다. 처음 어르신의 집을 방문하며 마주한 정갈한 일상의 흔적과 생활 습관을 출발점으로 삼아, 기존의 삶을 존중하면서도 안전하고 편안한 동선을 제안했습니다. 작은 수납과 시선의 흐름까지 세심히 조율해 어르신의 '두번째 삶'이 자연스럽게 이어지는 따뜻한 공간을 설계했습니다."
+              data-pages="23"
+              data-pages-prefix="images/work1-pages/page-"
+              data-pages-ext=".jpg"
+              tabindex="0"
+              role="button"
+              aria-label="두번째 삶, 상세 보기"
+            >
+              <div class="work-sheet-head">
+                <span>Board 01</span>
+                <span>2026.12.18</span>
+              </div>
+              <div class="work-thumb">
+                <img
+                  src="images/work1-cover.png"
+                  alt="두번째 삶, 대표 일러스트"
+                  class="contain"
+                  onerror="this.parentElement.classList.add('is-missing')"
+                />
+                <div class="work-thumb-fallback">
+                  <span class="fallback-code">images/work1-cover.png</span>
+                  <span class="fallback-note">이미지를 불러올 수 없습니다</span>
+                </div>
+              </div>
+              <h3 class="work-title">두번째 삶,</h3>
+              <p class="work-desc">
+                2조 윤승진 어르신 주거 개선 프로젝트 · 클릭하여 작품 설명과 23페이지 PDF를 볼 수 있습니다.
+              </p>
+              <div class="work-meta-foot">
+                <span>2026.12.18 · 23 Pages</span>
+                <span>View Detail ↗</span>
+              </div>
+            </article>
+
+            <article
+              class="work-card"
+              data-plate="BOARD 02 · 브랜드 공간 제안서"
+              data-title="요시다포터 제안서 — 포터 진단실"
+              data-role="2026.11.19 · 브랜드 공간 디자인 / 컨셉 기획·도면 설계·3D 모델링·제안서 구성"
+              data-img="images/work2.jpg"
+              data-desc="요시다포터(YOSHIDA PORTER)의 브랜드 가치를 공간으로 풀어낸 'MONOMA in PORTER · 포터 진단실' 공간 제안서입니다. 브랜드 및 대지 분석부터 컨셉, 평면·단면·아이소메트릭, 마감 재료 계획까지 전 과정을 체계적으로 담아냈습니다. 따뜻한 목재 루버와 패브릭 천장, 한지 창호의 질감을 조율해 가방의 물성과 브랜드의 장인정신을 온전히 경험할 수 있는 공간을 제안했습니다."
+              data-pages="30"
+              data-pages-prefix="images/work2-pages/page-"
+              data-pages-ext=".jpg"
+              tabindex="0"
+              role="button"
+              aria-label="요시다포터 제안서 상세 보기"
+            >
+              <div class="work-sheet-head">
+                <span>Board 02</span>
+                <span>2026.11.19</span>
+              </div>
+              <div class="work-thumb">
+                <img
+                  src="images/work2.jpg"
+                  alt="요시다포터 공간 제안서 대표 이미지"
+                  onerror="this.parentElement.classList.add('is-missing')"
+                />
+                <div class="work-thumb-fallback">
+                  <span class="fallback-code">images/work2.jpg</span>
+                  <span class="fallback-note">이미지를 불러올 수 없습니다</span>
+                </div>
+              </div>
+              <h3 class="work-title">요시다포터 제안서</h3>
+              <p class="work-desc">
+                브랜드 공간 디자인 제안서 · 클릭하여 작품 설명과 30페이지 PDF를 볼 수 있습니다.
+              </p>
+              <div class="work-meta-foot">
+                <span>2026.11.19 · 30 Pages</span>
+                <span>View Detail ↗</span>
+              </div>
+            </article>
+
+            <article
+              class="work-card"
+              data-plate="BOARD 03 · EXHIBITION PANEL"
+              data-title="A Garden Holding the Seasons"
+              data-role="2026.7.8 · 명동 공간 리노베이션 / 공간 기획·다이어그램·투시도·전시 패널 디자인"
+              data-img="images/work3.jpg"
+              data-desc="명동의 분주한 상업적 흐름과 명동성당의 고요한 경계 사이에서 계절이 머무는 정원을 제안한 공간 프로젝트입니다. 백자(White Porcelain)의 비움과 절제의 미학에서 영감을 받아, 공간 자체가 꽃과 사람의 감정을 담는 그릇이 되도록 계획했습니다. 꽃을 고르고, 머물고, 남기며, 기억하는 네 가지 공간 시퀀스를 통해 빠르게 소비되는 계절을 오래 기억되는 경험의 시간으로 전환했습니다."
+              data-pages="1"
+              data-pages-prefix="images/work3-pages/page-"
+              data-pages-ext=".jpg"
+              tabindex="0"
+              role="button"
+              aria-label="A Garden Holding the Seasons 상세 보기"
+            >
+              <div class="work-sheet-head">
+                <span>Board 03</span>
+                <span>2026.7.8</span>
+              </div>
+              <div class="work-thumb">
+                <img
+                  src="images/work3.jpg"
+                  alt="A Garden Holding the Seasons 대표 이미지"
+                  onerror="this.parentElement.classList.add('is-missing')"
+                />
+                <div class="work-thumb-fallback">
+                  <span class="fallback-code">images/work3.jpg</span>
+                  <span class="fallback-note">이미지를 불러올 수 없습니다</span>
+                </div>
+              </div>
+              <h3 class="work-title">A Garden Holding the Seasons</h3>
+              <p class="work-desc">
+                명동 공간 프로젝트 · 클릭하여 작품 설명과 전시 패널 PDF를 볼 수 있습니다.
+              </p>
+              <div class="work-meta-foot">
+                <span>2026.7.8 · Exhibition Panel</span>
+                <span>View Detail ↗</span>
+              </div>
+            </article>
+          </div>
+
+          <footer class="sheet-footer">
+            <span class="sheet-footer-left">Selected Works</span>
+            <span class="sheet-footer-right">Plates 01 — 03</span>
+          </footer>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Contact Section -->
+    <section class="board-section contact-section" id="contact">
+      <div class="container">
+        <div class="sheet">
+          <p class="sheet-topbar">JANG DO YEON · INQUIRIES</p>
+
+          <header class="sheet-title-bar">
+            <h2 class="sheet-title">CONTACT</h2>
+            <p class="sheet-subtitle">Collaboration &amp; Project Inquiries</p>
+          </header>
+
+          <div class="contact-grid">
+            <div class="contact-left">
+              <p class="contact-statement">
+                공간에 대한 깊은 고민과<br />
+                새로운 협업의 대화를 기다립니다.
+              </p>
+              <p class="contact-note">
+                프로젝트 문의 및 포트폴리오 관련 연락은 아래 채널로 편하게 보내주세요.
+              </p>
+            </div>
+
+            <div class="contact-right">
+              <div class="contact-row">
+                <span class="contact-channel">E-MAIL</span>
+                <div class="contact-value">
+                  <a href="mailto:jdy051108@naver.com" class="contact-link">
+                    jdy051108@naver.com
+                  </a>
+                  <button
+                    type="button"
+                    class="copy-btn"
+                    id="copyEmailBtn"
+                    data-email="jdy051108@naver.com"
+                  >
+                    COPY
+                  </button>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <span class="contact-channel">INSTAGRAM</span>
+                <div class="contact-value">
+                  <!-- 본인 인스타그램 프로필 URL로 href를 수정해 사용하세요 -->
+                  <a
+                    href="https://www.instagram.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="contact-link"
+                  >
+                    Instagram ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="sheet-footer">
+            <span class="sheet-footer-left">© <span id="year"></span> Jang Do Yeon</span>
+            <span class="sheet-footer-right">Finding meaning in every detail.</span>
+          </footer>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>INTERIOR ARCHITECTURE PORTFOLIO · JANG DO YEON</span>
+  </footer>
+
+  <!-- Project Detail Modal (Cover Image, Role/Date, Description & Scrollable PDF Slides) -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="lightbox-dialog" id="lightboxDialog">
+      <div class="lightbox-head">
+        <div>
+          <p class="lightbox-meta" id="lightboxMeta"></p>
+          <h3 class="lightbox-title" id="lightboxTitle"></h3>
+          <p class="lightbox-role" id="lightboxRole"></p>
+        </div>
+        <div class="lightbox-head-actions">
+          <span class="slide-counter" id="slideCounter" hidden>01 / 23</span>
+          <button type="button" class="lightbox-close" id="lightboxClose" aria-label="닫기">×</button>
+        </div>
+      </div>
+
+      <div class="lightbox-body" id="lightboxBody">
+        <img src="" alt="" class="lightbox-hero-img" id="lightboxImg" />
+
+        <div class="lightbox-detail-box">
+          <p class="lightbox-detail-label">Project Overview</p>
+          <p class="lightbox-desc" id="lightboxDesc"></p>
+        </div>
+
+        <div class="slides-divider" id="slidesDivider" hidden>
+          <span>Presentation Slides · Scroll View</span>
+          <span id="slidesCountLabel"></span>
+        </div>
+
+        <div class="slide-gallery" id="slideGallery" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const header = document.getElementById('siteHeader');
+      const hero = document.getElementById('hero');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const sections = ['about', 'works', 'contact'].map((id) =>
+        document.getElementById(id)
+      );
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      function updateHeaderState() {
+        const trigger = hero ? hero.offsetHeight - 90 : 120;
+        header.classList.toggle('scrolled', window.scrollY > trigger);
+
+        const scrollPos = window.scrollY + header.offsetHeight + 80;
+        let currentId = '';
+        sections.forEach((sec) => {
+          if (sec && sec.offsetTop <= scrollPos) {
+            currentId = sec.id;
+          }
+        });
+
+        navLinks.forEach((link) => {
+          const id = link.getAttribute('href').slice(1);
+          link.classList.toggle('active', id === currentId);
+        });
+      }
+
+      window.addEventListener('scroll', updateHeaderState, { passive: true });
+      updateHeaderState();
+
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', function (e) {
+          const targetId = this.getAttribute('href');
+          if (!targetId || targetId === '#') return;
+          const targetEl = document.querySelector(targetId);
+          if (!targetEl) return;
+
+          e.preventDefault();
+          const top =
+            targetId === '#hero'
+              ? 0
+              : targetEl.getBoundingClientRect().top + window.scrollY - header.offsetHeight;
+
+          window.scrollTo({ top, behavior: 'smooth' });
+        });
+      });
+
+      const copyBtn = document.getElementById('copyEmailBtn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          const email = copyBtn.dataset.email;
+          try {
+            await navigator.clipboard.writeText(email);
+            copyBtn.textContent = 'COPIED';
+            setTimeout(() => {
+              copyBtn.textContent = 'COPY';
+            }, 1800);
+          } catch {
+            window.location.href = 'mailto:' + email;
+          }
+        });
+      }
+
+      const lightbox = document.getElementById('lightbox');
+      const lightboxBody = document.getElementById('lightboxBody');
+      const lightboxMeta = document.getElementById('lightboxMeta');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxTitle = document.getElementById('lightboxTitle');
+      const lightboxRole = document.getElementById('lightboxRole');
+      const lightboxDesc = document.getElementById('lightboxDesc');
+      const lightboxClose = document.getElementById('lightboxClose');
+      const slidesDivider = document.getElementById('slidesDivider');
+      const slidesCountLabel = document.getElementById('slidesCountLabel');
+      const slideGallery = document.getElementById('slideGallery');
+      const slideCounter = document.getElementById('slideCounter');
+
+      let totalSlides = 0;
+
+      function updateSlideCounter() {
+        if (slideGallery.hidden || totalSlides === 0) return;
+        const cards = slideGallery.querySelectorAll('.slide-card');
+        const bodyTop = lightboxBody.getBoundingClientRect().top;
+        let activeIdx = 1;
+        cards.forEach((el, idx) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top - bodyTop <= lightboxBody.clientHeight * 0.48) {
+            activeIdx = idx + 1;
+          }
+        });
+        slideCounter.textContent =
+          String(activeIdx).padStart(2, '0') + ' / ' + String(totalSlides).padStart(2, '0');
+      }
+
+      lightboxBody.addEventListener('scroll', updateSlideCounter, { passive: true });
+
+      function openLightbox(card) {
+        const thumb = card.querySelector('.work-thumb');
+        if (thumb && thumb.classList.contains('is-missing')) return;
+
+        lightboxMeta.textContent = card.dataset.plate || '';
+        lightboxTitle.textContent = card.dataset.title || '';
+        lightboxRole.textContent = card.dataset.role || '';
+        lightboxDesc.textContent = card.dataset.desc || '';
+        lightboxImg.src = card.dataset.img || '';
+        lightboxImg.alt = card.dataset.title || '';
+
+        const pagesCount = parseInt(card.dataset.pages || '0', 10);
+        if (pagesCount > 0) {
+          const prefix = card.dataset.pagesPrefix || '';
+          const ext = card.dataset.pagesExt || '.jpg';
+          totalSlides = pagesCount;
+
+          slidesDivider.hidden = false;
+          slidesCountLabel.textContent = pagesCount + ' PAGES';
+          slideGallery.hidden = false;
+          slideCounter.hidden = false;
+          slideCounter.textContent = '01 / ' + String(pagesCount).padStart(2, '0');
+
+          slideGallery.innerHTML = '';
+          for (let i = 1; i <= pagesCount; i++) {
+            const num = String(i).padStart(2, '0');
+            const fig = document.createElement('figure');
+            fig.className = 'slide-card';
+
+            const img = document.createElement('img');
+            img.src = prefix + num + ext;
+            img.alt = (card.dataset.title || 'PDF') + ' ' + num + '페이지';
+            img.loading = i <= 3 ? 'eager' : 'lazy';
+
+            const bar = document.createElement('figcaption');
+            bar.className = 'slide-page-badge';
+            bar.innerHTML =
+              '<span>' + (card.dataset.title || '') + '</span><span>' + num + ' / ' + String(pagesCount).padStart(2, '0') + '</span>';
+
+            fig.appendChild(img);
+            fig.appendChild(bar);
+            slideGallery.appendChild(fig);
+          }
+        } else {
+          totalSlides = 0;
+          slidesDivider.hidden = true;
+          slideGallery.hidden = true;
+          slideCounter.hidden = true;
+        }
+
+        lightboxBody.scrollTop = 0;
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.work-card').forEach((card) => {
+        card.addEventListener('click', () => openLightbox(card));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLightbox(card);
+          }
+        });
+      });
+
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+          closeLightbox();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
